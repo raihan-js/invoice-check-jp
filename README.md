@@ -4,6 +4,8 @@ Japanese qualified-invoice (適格請求書) extraction where **no extracted fie
 
 ![Invoice-Check JP results](images/invoice-check-jp.png)
 
+Write-up: [Invoice-Check JP: A 3B Model Reads the Invoice, Checks Decide Whether to Trust It](https://dev.to/raihan-js/invoice-check-jp-a-3b-model-reads-the-invoice-checks-decide-whether-to-trust-it-39mf)
+
 > Everything below is measured on **synthetic invoices** (fictitious companies, 600 test invoices, 200 hold-out invoices on layouts never seen in training). None of it shows how this performs on real invoices; see Limitations.
 
 ## Headline
