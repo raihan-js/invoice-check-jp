@@ -1,0 +1,18 @@
+name: Feature request
+description: A new check, field, layout or integration
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you want
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why, and how you would know it works
+      description: Which wrong extraction does it catch, and which test would show it?
+  - type: markdown
+    attributes:
+      value: "Constraints: no model in the verification path; reported numbers are not edited; synthetic data only."

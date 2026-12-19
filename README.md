@@ -6,6 +6,8 @@ Japanese qualified-invoice (適格請求書) extraction where **no extracted fie
 
 Write-up: [Invoice-Check JP: A 3B Model Reads the Invoice, Checks Decide Whether to Trust It](https://dev.to/raihan-js/invoice-check-jp-a-3b-model-reads-the-invoice-checks-decide-whether-to-trust-it-39mf)
 
+**Part of a series.** Invoice-Check JP (this repository) builds the extractor, the verification checks and the synthetic dataset. [Keiri-Agent](https://github.com/raihan-js/keiri-agent) builds on it: a LangGraph agent that verifies each invoice, matches a purchase order and routes it to post, review or reject ([write-up](https://dev.to/raihan-js/po-matching-looked-like-it-halved-unsafe-invoice-approvals-until-i-checked-why-1hj8)). Its repository also packages the deterministic checks as a standalone skill.
+
 > Everything below is measured on **synthetic invoices** (fictitious companies, 600 test invoices, 200 hold-out invoices on layouts never seen in training). None of it shows how this performs on real invoices; see Limitations.
 
 ## Headline
@@ -72,6 +74,17 @@ Full tables: [`results/REPORT.md`](results/REPORT.md). All intervals are bootstr
 - **Tax rounding is ambiguous by design:** a +/-1 yen error can look like another rounding convention, so the arithmetic check cannot always flag it; injected tax errors were chosen so that no convention explains them.
 - **Registry reads are serialised behind a lock** (fixed 2026-10-06): the SQLite connection was shared by the API's thread pool without one, and under 8 concurrent threads it raised `InterfaceError` / `SystemError` and answered `not_found` for registered numbers. The evaluation numbers above came from single-threaded runs and are unaffected; a test now hammers the registry from 8 threads.
 - One model, one training run, one seed; intervals reflect test-set sampling, not training variance.
+
+## Validation on real documents
+
+**Not yet run.** Nothing in this repository has been tested on a real invoice, a real purchase order or a real registry lookup during an evaluation. What it needs:
+
+- Real qualified invoices (PDF or scan) that the owner may use, with the issuer's and recipient's agreement where they are identifiable, **anonymised** before they enter the project (company names, registration numbers, addresses, bank details, people).
+- Gold values keyed by a person from the original (a second person for a sample), kept separate from the model's outputs.
+- A variety of layouts, including vertical and handwritten ones, and some invoices that a human knows are wrong.
+- The same scorers and the same covered/uncovered split, with the protocol written down **before** the documents are scored; results reported as they come, nulls included.
+
+Until then every number above is a statement about synthetic invoices only.
 
 ## Reproduce
 

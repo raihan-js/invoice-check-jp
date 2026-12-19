@@ -1,0 +1,38 @@
+name: Wrong verification result
+description: The checks approved something they should have flagged, flagged something correct, or gave the wrong reason
+labels: [wrong-result]
+body:
+  - type: markdown
+    attributes:
+      value: "Synthetic or made-up data only. A reduced example that still shows the problem helps most."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong
+      options: ["Approved but a field is wrong (missed error)", "Sent to review but nothing is wrong (false alarm)", "Wrong reason code", "Registration number or issuer-name handling", "Tax arithmetic or rounding", "Date handling (era dates, range)"]
+    validations:
+      required: true
+  - type: textarea
+    id: invoice
+    attributes:
+      label: Extracted invoice JSON
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: registry
+    attributes:
+      label: Registry entry involved (made-up values are fine)
+      render: json
+  - type: textarea
+    id: got
+    attributes:
+      label: Result and reasons you got
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Result you expected, and why
+    validations:
+      required: true
