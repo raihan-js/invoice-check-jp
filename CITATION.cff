@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "Invoice-Check JP: Japanese qualified-invoice extraction verified against the NTA registry, check digits and tax arithmetic"
+type: software
+authors:
+  - family-names: "Sikder"
+    given-names: "Akteruzzaman Raihan"
+repository-code: "https://github.com/raihan-js/invoice-check-jp"
+url: "https://github.com/raihan-js/invoice-check-jp"
+version: "0.1.0"
+date-released: "2026-12-19"
+license: MIT
+keywords:
+  - invoice
+  - japan
+  - qualified-invoice
+  - document-extraction
+  - verification
+# doi: add the Zenodo DOI here once the repository is connected to Zenodo
